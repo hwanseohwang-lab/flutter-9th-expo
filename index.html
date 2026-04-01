@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>내일배움캠프 Flutter 개발 9기 제작 박람회</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+
+:root{
+  --bg:#0A0A0F;--bg-card:#12121A;--bg-elevated:#181822;--surface:#1C1C28;
+  --border:rgba(255,255,255,0.06);--text:#EEEEF0;--text-dim:#8E8EA0;--text-muted:#4E4E60;
+  --red:#E53E3E;--red-bright:#FC4F4F;--red-glow:rgba(229,62,62,0.12);
+}
+
+html{scroll-behavior:smooth;}
+body{font-family:'Noto Sans KR','Outfit',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;}
+a{color:inherit;text-decoration:none;}
+
+/* ===== TOPBAR ===== */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:54px;background:rgba(10,10,15,0.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.topbar-logo{font-family:'Outfit',sans-serif;font-weight:700;font-size:0.9rem;display:flex;align-items:center;gap:8px;}
+.topbar-logo .icon-box{width:26px;height:26px;background:var(--red);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:0.65rem;color:white;font-weight:900;}
+.topbar-nav{display:flex;gap:1.5rem;list-style:none;}
+.topbar-nav a{font-size:0.78rem;color:var(--text-dim);font-weight:500;transition:color 0.2s;}
+.topbar-nav a:hover{color:var(--text);}
+
+/* ===== HERO ===== */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:80px 2rem 3rem;position:relative;overflow:hidden;}
+.hero-glow{position:absolute;border-radius:50%;filter:blur(120px);pointer-events:none;}
+.hero-glow-1{width:600px;height:600px;background:rgba(229,62,62,0.07);top:-200px;left:-100px;}
+.hero-glow-2{width:500px;height:500px;background:rgba(212,169,83,0.04);bottom:-200px;right:-100px;}
+
+.hero-layout{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:1060px;width:100%;position:relative;z-index:1;gap:3rem;}
+
+.hero-text{animation:fadeInUp 0.7s ease-out;}
+.hero-label{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;background:var(--red-glow);border:1px solid rgba(229,62,62,0.18);border-radius:6px;font-size:0.68rem;font-weight:700;color:var(--red-bright);text-transform:uppercase;letter-spacing:0.12em;margin-bottom:1.5rem;}
+.hero-label .live-dot{width:6px;height:6px;background:var(--red-bright);border-radius:50%;animation:pulse 1.5s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+
+.hero-title{font-family:'Outfit',sans-serif;font-size:clamp(2.8rem,6vw,4.5rem);font-weight:900;line-height:1.1;margin-bottom:0.4rem;letter-spacing:-0.03em;}
+.hero-sub{font-size:clamp(1rem,2vw,1.4rem);font-weight:400;color:var(--text-dim);margin-bottom:1.5rem;}
+.hero-meta{display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:center;margin-bottom:1.5rem;}
+.meta-item{display:flex;align-items:center;gap:6px;font-size:0.85rem;color:var(--text-dim);}
+.hero-tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;}
+.tag{padding:4px 10px;background:var(--surface);border:1px solid var(--border);border-radius:5px;font-size:0.7rem;color:var(--text-dim);font-weight:500;}
+
+/* ===== HORIZONTAL TICKET ===== */
+.hero-ticket-wrap{animation:fadeInUp 0.7s ease-out 0.2s both;display:flex;justify-content:center;width:100%;}
+
+.h-ticket{
+  display:flex;
+  background:#FFFCF7;
+  border-radius:18px;
+  overflow:visible;
+  box-shadow:0 40px 80px rgba(0,0,0,0.5);
+  transform:rotate(-1.5deg);
+  transition:transform 0.4s;
+  max-width:680px;width:100%;
+  color:#1A1A1A;position:relative;
+}
+.h-ticket:hover{transform:rotate(0deg) scale(1.01);}
+
+.h-ticket-poster{
+  width:240px;flex-shrink:0;
+  background:linear-gradient(160deg,#1a0a14,#2a1018 40%,#120810);
+  border-radius:18px 0 0 18px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;position:relative;overflow:hidden;
+}
+.h-ticket-poster::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 40% 60%,rgba(229,62,62,0.2),transparent 60%);}
+.h-poster-content{position:relative;z-index:1;}
+.h-poster-content .big-num{font-family:'Outfit',sans-serif;font-size:4rem;font-weight:900;color:white;line-height:1;letter-spacing:-0.04em;text-shadow:0 0 60px rgba(229,62,62,0.4);}
+.h-poster-content .label-text{font-size:0.65rem;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.25em;margin-top:4px;}
+.h-poster-content .sub-text{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:700;color:white;margin-top:6px;}
+
+/* Vertical cut line with notches */
+.h-cut{position:relative;width:24px;background:#FFFCF7;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.h-cut::before,.h-cut::after{content:'';position:absolute;left:50%;transform:translateX(-50%);width:24px;height:24px;background:var(--bg);border-radius:50%;}
+.h-cut::before{top:-12px;}
+.h-cut::after{bottom:-12px;}
+.h-cut-line{width:2px;height:80%;border-left:2px dashed #D8D0C8;}
+
+.h-ticket-body{flex:1;padding:1.5rem 1.75rem;display:flex;flex-direction:column;justify-content:space-between;}
+.h-fields{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem 1.5rem;}
+.h-field-label{font-family:'JetBrains Mono',monospace;font-size:0.58rem;font-weight:700;color:#AAA;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:1px;}
+.h-field-value{font-size:0.82rem;font-weight:600;color:#2A2A2A;}
+
+.h-ticket-bottom{display:flex;align-items:end;justify-content:space-between;margin-top:1rem;padding-top:0.75rem;border-top:1px solid #F0EBE5;}
+.real-barcode{display:flex;flex-direction:column;align-items:flex-start;gap:3px;}
+.barcode-bars{display:flex;align-items:end;gap:1px;height:28px;}
+.barcode-bars span{display:block;background:#1A1A1A;}
+.barcode-num{font-family:'JetBrains Mono',monospace;font-size:0.5rem;color:#AAA;letter-spacing:0.12em;}
+.h-seat{text-align:right;font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:#999;}
+.h-seat strong{display:block;font-size:1rem;color:var(--red);font-weight:800;}
+
+/* ===== COMMON ===== */
+.sec-wrap{max-width:1060px;margin:0 auto;padding:6rem 2rem;position:relative;z-index:2;}
+.sep{max-width:1060px;margin:0 auto;height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);}
+.sec-tag{font-family:'JetBrains Mono',monospace;font-size:0.63rem;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:0.2em;margin-bottom:0.5rem;}
+.sec-title{font-family:'Outfit','Noto Sans KR',sans-serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:700;margin-bottom:2.5rem;}
+
+/* ===== MOVIE CARDS ===== */
+.movie-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;}
+.movie-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:all 0.35s cubic-bezier(0.22,1,0.36,1);}
+.movie-card:hover{transform:translateY(-6px);border-color:rgba(229,62,62,0.2);box-shadow:0 20px 50px rgba(0,0,0,0.3),0 0 30px var(--red-glow);}
+.movie-poster{width:100%;aspect-ratio:3/4;position:relative;overflow:hidden;}
+.poster-bg{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem 1.5rem;position:relative;}
+.movie-card:nth-child(1) .poster-bg{background:linear-gradient(160deg,#1a0a1e,#2d1020 40%,#1a0815);}
+.movie-card:nth-child(2) .poster-bg{background:linear-gradient(160deg,#0a1a12,#0d2018 40%,#081510);}
+.movie-card:nth-child(3) .poster-bg{background:linear-gradient(160deg,#1a150a,#201810 40%,#15100a);}
+.poster-emoji{font-size:3.5rem;margin-bottom:1rem;filter:drop-shadow(0 4px 20px rgba(0,0,0,0.3));}
+.poster-title{font-family:'Outfit',sans-serif;font-size:1.6rem;font-weight:800;color:white;margin-bottom:0.4rem;}
+.poster-tagline{font-size:0.72rem;color:rgba(255,255,255,0.4);line-height:1.5;max-width:200px;}
+.poster-badge{position:absolute;top:12px;left:12px;background:var(--red);color:white;font-size:0.58rem;font-weight:700;padding:3px 8px;border-radius:4px;text-transform:uppercase;letter-spacing:0.08em;}
+.movie-info{padding:1.25rem;}
+.movie-team{font-size:0.68rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px;}
+.movie-name{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:4px;}
+.movie-desc{font-size:0.78rem;color:var(--text-dim);line-height:1.6;margin-bottom:1rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.btn-brochure{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px;background:var(--red);color:white;border-radius:8px;font-size:0.78rem;font-weight:600;transition:background 0.2s;width:100%;}
+.btn-brochure:hover{background:var(--red-bright);}
+.btn-brochure svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+
+/* ===== MANNER / ENTRANCE ===== */
+.manner-section{background:var(--bg-card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);position:relative;z-index:2;}
+.manner-inner{max-width:1060px;margin:0 auto;padding:5rem 2rem;}
+.manner-header{text-align:center;margin-bottom:3rem;}
+.manner-icon-circle{width:48px;height:48px;background:var(--red-glow);border:1px solid rgba(229,62,62,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin:0 auto 1rem;}
+.manner-title{font-family:'Outfit','Noto Sans KR',sans-serif;font-size:1.6rem;font-weight:700;margin-bottom:0.4rem;}
+.manner-sub{font-size:0.88rem;color:var(--text-dim);}
+
+.manner-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;}
+.manner-card{background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:14px;padding:1.75rem 1.25rem;text-align:center;transition:all 0.3s;}
+.manner-card:hover{border-color:rgba(229,62,62,0.15);background:rgba(229,62,62,0.03);transform:translateY(-2px);}
+.manner-card-icon{font-size:2rem;margin-bottom:0.75rem;}
+.manner-card-num{font-family:'JetBrains Mono',monospace;font-size:0.6rem;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.5rem;}
+.manner-card-title{font-size:0.9rem;font-weight:600;margin-bottom:0.35rem;}
+.manner-card-desc{font-size:0.75rem;color:var(--text-dim);line-height:1.6;}
+
+.manner-notice{margin-top:2rem;padding:1.25rem 1.5rem;background:rgba(229,62,62,0.05);border:1px solid rgba(229,62,62,0.12);border-radius:10px;display:flex;align-items:start;gap:12px;font-size:0.82rem;color:var(--text-dim);line-height:1.7;}
+.manner-notice-icon{font-size:1.1rem;flex-shrink:0;margin-top:2px;}
+.manner-notice strong{color:var(--red-bright);font-weight:600;}
+
+.btn-zep{display:inline-flex;align-items:center;gap:10px;padding:14px 32px;background:var(--red);color:white;border-radius:12px;font-size:1rem;font-weight:700;transition:all 0.3s;box-shadow:0 4px 20px rgba(229,62,62,0.3);}
+.btn-zep:hover{background:var(--red-bright);transform:translateY(-2px);box-shadow:0 8px 30px rgba(229,62,62,0.4);}
+.btn-zep-icon{font-size:1.2rem;}
+
+/* ===== BOOTH MAP (CSS-based diamond) ===== */
+.map-section{position:relative;z-index:2;}
+.map-inner{max-width:1060px;margin:0 auto;padding:5rem 2rem;}
+.map-header{text-align:center;margin-bottom:2.5rem;}
+
+.map-card{background:var(--bg-card);border:1px solid var(--border);border-radius:20px;padding:3rem 2rem;overflow:hidden;}
+.map-card-title{font-family:'Outfit','Noto Sans KR',sans-serif;font-size:1.1rem;font-weight:700;text-align:center;margin-bottom:0.5rem;}
+.map-legend-row{display:flex;gap:1.5rem;justify-content:center;margin-bottom:2.5rem;font-size:0.75rem;color:var(--text-dim);}
+.map-legend-dot{display:flex;align-items:center;gap:6px;}
+.map-legend-dot::before{content:'';width:14px;height:14px;border-radius:3px;display:block;}
+.map-legend-dot.project::before{background:#E53E3E;}
+.map-legend-dot.camp::before{background:#3B82F6;}
+
+/* Diamond grid */
+.diamond-grid{position:relative;width:500px;height:360px;margin:0 auto;}
+
+.booth{
+  position:absolute;width:72px;height:72px;
+  background:#E53E3E;border-radius:8px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transform:rotate(45deg);
+  box-shadow:0 4px 12px rgba(229,62,62,0.2);
+  transition:all 0.3s;cursor:default;
+}
+.booth:hover{transform:rotate(45deg) scale(1.08);box-shadow:0 8px 24px rgba(229,62,62,0.3);}
+.booth.camp{background:#3B82F6;box-shadow:0 4px 12px rgba(59,130,246,0.2);}
+.booth.camp:hover{box-shadow:0 8px 24px rgba(59,130,246,0.3);}
+.booth.info-booth{background:#52525B;box-shadow:0 4px 12px rgba(82,82,91,0.2);}
+.booth.info-booth:hover{transform:rotate(45deg) scale(1.08);box-shadow:0 8px 24px rgba(82,82,91,0.3);}
+
+.booth-inner{transform:rotate(-45deg);text-align:center;line-height:1.2;}
+.booth-num{font-family:'Outfit',sans-serif;font-size:1rem;font-weight:800;color:white;}
+.booth-name{font-size:0.5rem;font-weight:600;color:rgba(255,255,255,0.85);margin-top:1px;white-space:nowrap;}
+
+/* LEFT side: 1,2,3,4,5 going up-right */
+.booth-1{left:40px;bottom:60px;}
+.booth-2{left:110px;bottom:130px;}
+.booth-3{left:180px;bottom:200px;}
+.booth-4{left:250px;bottom:270px;}
+.booth-5{left:320px;bottom:270px;}/* top */
+
+/* RIGHT side: 12,13,14 going down-right from top */
+.booth-12{right:110px;bottom:270px;}
+.booth-13{right:40px;bottom:200px;}
+.booth-14{right:40px;bottom:130px;}/* actually let me redo positions */
+
+/* Info center */
+.booth-info{left:50%;top:50%;transform:translate(-50%,-50%) rotate(45deg);}
+
+.map-caption{margin-top:2rem;text-align:center;font-size:0.75rem;color:var(--text-muted);line-height:1.7;}
+
+/* ===== CTA ===== */
+.cta-banner{margin:0 2rem 5rem;max-width:1020px;margin-left:auto;margin-right:auto;}
+.cta-inner{background:linear-gradient(135deg,#1a0a0e,#1a1020);border:1px solid rgba(229,62,62,0.12);border-radius:20px;padding:3.5rem;text-align:center;position:relative;overflow:hidden;}
+.cta-inner::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:200px;height:1px;background:linear-gradient(90deg,transparent,var(--red),transparent);}
+.cta-inner::after{content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:350px;height:350px;background:radial-gradient(circle,rgba(229,62,62,0.05),transparent 70%);pointer-events:none;}
+.cta-title{font-family:'Outfit','Noto Sans KR',sans-serif;font-size:clamp(1.5rem,3vw,2rem);font-weight:700;margin-bottom:0.75rem;position:relative;z-index:1;}
+.cta-red{color:var(--red-bright);}
+.cta-desc{font-size:0.92rem;color:var(--text-dim);margin-bottom:2rem;line-height:1.8;position:relative;z-index:1;}
+.cta-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1;}
+.cta-chip{padding:10px 18px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:100px;font-size:0.82rem;font-weight:500;display:flex;align-items:center;gap:6px;}
+
+/* ===== FOOTER ===== */
+footer{text-align:center;padding:2rem;border-top:1px solid var(--border);font-size:0.7rem;color:var(--text-muted);}
+footer .red{color:var(--red);font-weight:700;}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(25px);}to{opacity:1;transform:translateY(0);}}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.6s ease-out,transform 0.6s ease-out;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .movie-grid{grid-template-columns:1fr;max-width:340px;margin:0 auto;}
+  .manner-steps{grid-template-columns:1fr 1fr;}
+  .topbar-nav{display:none;}
+  .h-ticket{flex-direction:column;max-width:320px;}
+  .h-ticket-poster{width:100%;height:180px;border-radius:18px 18px 0 0;}
+  .h-cut{width:100%;height:24px;flex-direction:row;}
+  .h-cut::before,.h-cut::after{top:50%;left:auto;transform:translateY(-50%);}
+  .h-cut::before{left:-12px;top:50%;}
+  .h-cut::after{right:-12px;left:auto;top:50%;}
+  .h-cut-line{width:80%;height:2px;border-left:none;border-top:2px dashed #D8D0C8;}
+  .diamond-grid{width:320px;height:260px;transform:scale(0.7);}
+}
+@media(max-width:600px){.manner-steps{grid-template-columns:1fr;}.diamond-grid{transform:scale(0.55);}}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<nav class="topbar">
+  <div class="topbar-logo">
+    <div class="icon-box">N</div>
+    내일배움캠프 박람회
+  </div>
+  <ul class="topbar-nav">
+    <li><a href="#now-showing">Now Showing</a></li>
+    <li><a href="#entrance">관람 안내</a></li>
+    <li><a href="#map">박람회장</a></li>
+  </ul>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-glow hero-glow-1"></div>
+  <div class="hero-glow hero-glow-2"></div>
+
+  <div class="hero-layout">
+    <div class="hero-text">
+      <div class="hero-label">
+        <span class="live-dot"></span>
+        NOW SHOWING &middot; 2026.04.02
+      </div>
+      <h1 class="hero-title">Flutter Dev<br>9th EXPO</h1>
+      <p class="hero-sub">제작 박람회에 초대합니다</p>
+      <div class="hero-meta">
+        <div class="meta-item">📅 2026. 04. 02 (목)</div>
+        <div class="meta-item">⏰ 19:00 — 21:00</div>
+        <div class="meta-item">📍 ZEP</div>
+      </div>
+      <div class="hero-tags">
+        <span class="tag">Flutter</span>
+        <span class="tag">Mobile App</span>
+        <span class="tag">내일배움캠프</span>
+        <span class="tag">3 Projects</span>
+      </div>
+    </div>
+
+    <!-- HORIZONTAL TICKET -->
+    <div class="hero-ticket-wrap">
+      <div class="h-ticket">
+        <div class="h-ticket-poster">
+          <div class="h-poster-content">
+            <div class="big-num">9th</div>
+            <div class="label-text">Flutter Development</div>
+            <div class="sub-text">EXPO 2026</div>
+          </div>
+        </div>
+
+        <div class="h-cut">
+          <div class="h-cut-line"></div>
+        </div>
+
+        <div class="h-ticket-body">
+          <div class="h-fields">
+            <div>
+              <div class="h-field-label">Event</div>
+              <div class="h-field-value">제작 박람회</div>
+            </div>
+            <div>
+              <div class="h-field-label">Date</div>
+              <div class="h-field-value">APR 02, 2026</div>
+            </div>
+            <div>
+              <div class="h-field-label">Time</div>
+              <div class="h-field-value">19:00 ~ 21:00</div>
+            </div>
+            <div>
+              <div class="h-field-label">Venue</div>
+              <div class="h-field-value">ZEP</div>
+            </div>
+          </div>
+          <div class="h-ticket-bottom">
+            <div class="real-barcode">
+              <div class="barcode-bars" id="barcode"></div>
+              <div class="barcode-num">9 027840 261900</div>
+            </div>
+            <div class="h-seat">
+              ADMIT<br><strong>ALL</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ===== NOW SHOWING ===== -->
+<div class="sec-wrap" id="now-showing">
+  <div class="reveal">
+    <div class="sec-tag">NOW SHOWING</div>
+    <h2 class="sec-title">Now Showing</h2>
+  </div>
+
+  <div class="movie-grid">
+    <div class="movie-card reveal">
+      <div class="movie-poster">
+        <div class="poster-bg">
+          <div class="poster-badge">Now Showing</div>
+          <div class="poster-emoji">🏃‍♂️</div>
+          <div class="poster-title">BATON</div>
+          <div class="poster-tagline">멈춰버린 이용권에 새로운 주인을</div>
+        </div>
+      </div>
+      <div class="movie-info">
+        <div class="movie-team">Team 아기 돼지 삼형제</div>
+        <h3 class="movie-name">BATON</h3>
+        <p class="movie-desc">멈춰버린 이용권에 새로운 주인을, 소중한 굿즈에 새로운 가치를!</p>
+        <a href="https://www.notion.so/teamsparta/Baton-SNS-3222dc3ef51481148484c124ce9037f4" target="_blank" class="btn-brochure">
+          <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          브로셔 보기
+        </a>
+      </div>
+    </div>
+
+    <div class="movie-card reveal">
+      <div class="movie-poster">
+        <div class="poster-bg">
+          <div class="poster-badge">Now Showing</div>
+          <div class="poster-emoji">🌿</div>
+          <div class="poster-title">숲코몽</div>
+          <div class="poster-tagline">나만의 숲코몽을 수집하세요</div>
+        </div>
+      </div>
+      <div class="movie-info">
+        <div class="movie-team">Team 생태살려조</div>
+        <h3 class="movie-name">숲코몽</h3>
+        <p class="movie-desc">생태공원을 직접 방문하고, 걸어서 알을 부화시키며 나만의 숲코몽을 수집하는 위치 기반 모바일 게임</p>
+        <a href="https://www.notion.so/teamsparta/3222dc3ef5148020b9f2d5777601273e" target="_blank" class="btn-brochure">
+          <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          브로셔 보기
+        </a>
+      </div>
+    </div>
+
+    <div class="movie-card reveal">
+      <div class="movie-poster">
+        <div class="poster-bg">
+          <div class="poster-badge">Now Showing</div>
+          <div class="poster-emoji">🍞</div>
+          <div class="poster-title">Bread Road</div>
+          <div class="poster-tagline">빵으로 잇는 일상의 지도</div>
+        </div>
+      </div>
+      <div class="movie-info">
+        <div class="movie-team">주혜림</div>
+        <h3 class="movie-name">Bread Road</h3>
+        <p class="movie-desc">빵으로 잇는 일상의 지도, 나만의 빵지순례 아카이브</p>
+        <a href="https://www.notion.so/teamsparta/Bread-Road-3222dc3ef514807183fcfd190252d9a3" target="_blank" class="btn-brochure">
+          <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          브로셔 보기
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ENTRANCE / MANNER GUIDE ===== -->
+<div class="manner-section" id="entrance">
+  <div class="manner-inner">
+    <div class="manner-header reveal">
+      <div class="manner-icon-circle">🎬</div>
+      <h2 class="manner-title">관람 안내</h2>
+      <p class="manner-sub">쾌적한 박람회 관람을 위해 안내드립니다</p>
+    </div>
+
+    <div class="manner-steps reveal">
+      <div class="manner-card">
+        <div class="manner-card-icon">🔗</div>
+        <div class="manner-card-num">Step 01</div>
+        <div class="manner-card-title">ZEP 링크 접속</div>
+        <div class="manner-card-desc">공유된 ZEP 링크를 클릭하면<br>웹 브라우저에서 바로 열려요</div>
+      </div>
+      <div class="manner-card">
+        <div class="manner-card-icon">✏️</div>
+        <div class="manner-card-num">Step 02</div>
+        <div class="manner-card-title">닉네임 입력</div>
+        <div class="manner-card-desc">간단한 닉네임을 입력하고<br>입장하기를 눌러주세요</div>
+      </div>
+      <div class="manner-card">
+        <div class="manner-card-icon">🧭</div>
+        <div class="manner-card-num">Step 03</div>
+        <div class="manner-card-title">박람회장 이동</div>
+        <div class="manner-card-desc">처음 스폰 맵은 박람회장이 아니에요!<br><strong style="color:var(--red-bright)">우측 상단 이동캡</strong>을 클릭해서<br>박람회장 맵으로 이동하세요</div>
+      </div>
+      <div class="manner-card">
+        <div class="manner-card-icon">🚶</div>
+        <div class="manner-card-num">Step 04</div>
+        <div class="manner-card-title">자유 관람</div>
+        <div class="manner-card-desc">각 팀 부스를 돌아다니며<br>프로젝트를 자유롭게 관람하세요</div>
+      </div>
+    </div>
+
+    <div class="manner-notice reveal">
+      <div class="manner-notice-icon">⚠️</div>
+      <div>
+        <strong>잠깐!</strong> ZEP에 처음 접속하면 스폰되는 맵은 박람회장이 아닙니다.<br>
+        반드시 <strong>우측 상단의 이동캡(텔레포트) 버튼</strong>을 클릭하여 <strong>박람회장 맵</strong>으로 이동해 주세요.
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:2rem;" class="reveal">
+      <a href="https://zep.us/play/EgkPXG" target="_blank" class="btn-zep">
+        <span class="btn-zep-icon">🚀</span>
+        ZEP 입장하기
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== BOOTH MAP ===== -->
+<div class="map-section" id="map">
+  <div class="map-inner">
+    <div class="map-header reveal">
+      <div class="sec-tag" style="text-align:center;display:flex;justify-content:center;">VENUE MAP</div>
+      <h2 class="sec-title" style="text-align:center;">박람회장 부스 배치도</h2>
+    </div>
+
+    <div class="map-card reveal">
+      <h3 class="map-card-title">Flutter 개발 9기 제작 박람회 부스 배치도</h3>
+      <div class="map-legend-row">
+        <div class="map-legend-dot project">프로젝트 부스</div>
+        <div class="map-legend-dot camp">캠프 생활</div>
+      </div>
+
+      <!-- Diamond layout - symmetric around teddy bear -->
+      <div class="diamond-grid" id="diamond-map">
+        <svg viewBox="0 0 560 380" width="100%" height="100%" style="overflow:visible;">
+          <defs>
+            <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+              <polygon points="0 0, 8 3, 0 6" fill="#8E8EA0" />
+            </marker>
+          </defs>
+
+          <!-- ====== LEFT ARM: Projects (going up-right) ====== -->
+          <!-- 1: BATON (bottom-left) -->
+          <g transform="translate(80, 290) rotate(45)">
+            <rect x="-34" y="-34" width="68" height="68" rx="8" fill="#E53E3E" />
+            <g transform="rotate(-45)">
+              <text x="0" y="-4" text-anchor="middle" fill="white" font-family="Outfit,sans-serif" font-weight="800" font-size="14">1</text>
+              <text x="0" y="12" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-family="Noto Sans KR,sans-serif" font-weight="600" font-size="8">BATON</text>
+            </g>
+          </g>
+
+          <!-- 2: 숲코몽 -->
+          <g transform="translate(155, 215) rotate(45)">
+            <rect x="-34" y="-34" width="68" height="68" rx="8" fill="#E53E3E" />
+            <g transform="rotate(-45)">
+              <text x="0" y="-4" text-anchor="middle" fill="white" font-family="Outfit,sans-serif" font-weight="800" font-size="14">2</text>
+              <text x="0" y="12" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-family="Noto Sans KR,sans-serif" font-weight="600" font-size="8">숲코몽</text>
+            </g>
+          </g>
+
+          <!-- 3: Bread Road (top-left, near teddy) -->
+          <g transform="translate(230, 140) rotate(45)">
+            <rect x="-34" y="-34" width="68" height="68" rx="8" fill="#E53E3E" />
+            <g transform="rotate(-45)">
+              <text x="0" y="-4" text-anchor="middle" fill="white" font-family="Outfit,sans-serif" font-weight="800" font-size="14">3</text>
+              <text x="0" y="12" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-family="Noto Sans KR,sans-serif" font-weight="600" font-size="7">Bread Road</text>
+            </g>
+          </g>
+
+          <!-- ====== TEDDY BEAR (top center / apex) ====== -->
+          <g transform="translate(280, 55)">
+            <text x="0" y="0" text-anchor="middle" font-size="28">🧸</text>
+            <text x="0" y="22" text-anchor="middle" fill="#AAA" font-family="Noto Sans KR,sans-serif" font-weight="500" font-size="8">곰돌이 인형</text>
+          </g>
+
+          <!-- Turn arrow: teddy → right arm -->
+          <path d="M298 62 C 320 55, 330 65, 335 82" stroke="#8E8EA0" stroke-width="1.5" fill="none" stroke-dasharray="4 3" marker-end="url(#arrowhead)" />
+          <text x="340" y="68" fill="#8E8EA0" font-family="Noto Sans KR,sans-serif" font-size="6.5" font-weight="500">우회전</text>
+
+          <!-- ====== RIGHT ARM: 캠프 생활 (mirrored, going down-right) ====== -->
+          <!-- Camp 1 (top-right, near teddy - mirrors pos 3) -->
+          <g transform="translate(345, 140) rotate(45)">
+            <rect x="-34" y="-34" width="68" height="68" rx="8" fill="#3B82F6" />
+            <g transform="rotate(-45)">
+              <text x="0" y="-2" text-anchor="middle" fill="white" font-family="Noto Sans KR,sans-serif" font-weight="700" font-size="7.5">캠프 생활</text>
+              <text x="0" y="12" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="Noto Sans KR,sans-serif" font-weight="500" font-size="6.5">스크린샷 1</text>
+            </g>
+          </g>
+
+          <!-- Camp 2 (mirrors pos 2) -->
+          <g transform="translate(420, 215) rotate(45)">
+            <rect x="-34" y="-34" width="68" height="68" rx="8" fill="#3B82F6" />
+            <g transform="rotate(-45)">
+              <text x="0" y="-2" text-anchor="middle" fill="white" font-family="Noto Sans KR,sans-serif" font-weight="700" font-size="7.5">캠프 생활</text>
+              <text x="0" y="12" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="Noto Sans KR,sans-serif" font-weight="500" font-size="6.5">스크린샷 2</text>
+            </g>
+          </g>
+
+          <!-- Camp 3 (bottom-right, mirrors pos 1) -->
+          <g transform="translate(495, 290) rotate(45)">
+            <rect x="-34" y="-34" width="68" height="68" rx="8" fill="#3B82F6" />
+            <g transform="rotate(-45)">
+              <text x="0" y="-2" text-anchor="middle" fill="white" font-family="Noto Sans KR,sans-serif" font-weight="700" font-size="7.5">캠프 생활</text>
+              <text x="0" y="12" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="Noto Sans KR,sans-serif" font-weight="500" font-size="6.5">스크린샷 3</text>
+            </g>
+          </g>
+
+          <!-- ====== CENTER: info ====== -->
+          <g transform="translate(288, 215) rotate(45)">
+            <rect x="-26" y="-26" width="52" height="52" rx="6" fill="#52525B" />
+            <g transform="rotate(-45)">
+              <text x="0" y="5" text-anchor="middle" fill="white" font-family="Outfit,sans-serif" font-weight="700" font-size="11">info</text>
+            </g>
+          </g>
+
+          <!-- Subtle label for each arm -->
+          <text x="85" y="345" text-anchor="middle" fill="#4E4E60" font-family="Noto Sans KR,sans-serif" font-size="7" font-weight="500">← 프로젝트 부스</text>
+          <text x="490" y="345" text-anchor="middle" fill="#4E4E60" font-family="Noto Sans KR,sans-serif" font-size="7" font-weight="500">캠프 생활 →</text>
+        </svg>
+      </div>
+
+      <div class="map-caption">
+        💡 곰돌이 인형에서 우회전하면 <strong style="color:var(--text)">개발 9기의 캠프 생활</strong> 스크린샷이 전시된 공간이 있습니다
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- ===== CTA ===== -->
+<div class="cta-banner">
+  <div class="cta-inner reveal">
+    <h2 class="cta-title">여러분을 <span class="cta-red">초대</span>합니다</h2>
+    <p class="cta-desc">
+      Flutter 개발 9기 수강생들의 열정이 담긴 프로젝트를<br>
+      직접 경험하고, 응원의 한마디를 남겨주세요.
+    </p>
+    <div class="cta-chips">
+      <div class="cta-chip">📅 4월 2일 목요일</div>
+      <div class="cta-chip">⏰ 19:00 - 21:00</div>
+      <div class="cta-chip">📍 ZEP</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  Made with care by <span class="red">Flutter 개발 9기</span> — 내일배움캠프
+</footer>
+
+<script>
+// Scroll reveal
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Realistic barcode (EAN-13 pattern)
+const barcode = document.getElementById('barcode');
+const ean = [
+  // Start guard
+  [1,0,1],
+  // Left digits pattern (simplified)
+  [2,1,1,2], [1,2,2,1], [2,2,1,1], [1,1,3,1], [1,3,1,1], [1,1,1,3],
+  // Center guard
+  [0,1,0,1,0],
+  // Right digits pattern
+  [3,1,1,1], [1,1,2,2], [1,1,1,3], [2,1,1,2], [1,2,1,2], [1,1,3,1],
+  // End guard
+  [1,0,1]
+];
+
+let isBlack = true;
+ean.flat().forEach(w => {
+  if (w > 0) {
+    const bar = document.createElement('span');
+    bar.style.width = w + 'px';
+    bar.style.height = '28px';
+    bar.style.background = isBlack ? '#1A1A1A' : 'transparent';
+    barcode.appendChild(bar);
+  }
+  isBlack = !isBlack;
+});
+</script>
+</body>
+</html>
